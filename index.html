@@ -1,14 +1,186 @@
-html
-12 líneas
 <!doctype html>
 <html lang="es">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Chi Spa Innovation</title>
+  <title>Chi Spa Innovation — Tienda Online</title>
+  <style>
+    :root {
+      --bg: #faf7f5;
+      --card: #ffffff;
+      --primary: #8a5a44;
+      --primary-dark: #6f4533;
+      --accent: #25d366;
+      --text: #2d2420;
+      --muted: #6e625c;
+      --border: #e9dfd9;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding-bottom: 90px;
+    }
+    header {
+      background: var(--card);
+      border-bottom: 1px solid var(--border);
+      padding: 24px 16px;
+      text-align: center;
+    }
+    header h1 { font-size: 1.8rem; color: var(--primary-dark); }
+    header p { color: var(--muted); font-size: 0.95rem; margin-top: 4px; }
+    .container {
+      max-width: 1000px;
+      margin: 24px auto;
+      padding: 0 16px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 18px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+    }
+    .card h2 { font-size: 1.15rem; margin-bottom: 6px; }
+    .card p { font-size: 0.9rem; color: var(--muted); margin-bottom: 12px; }
+    .price { font-size: 1.2rem; font-weight: 700; color: var(--primary-dark); margin-bottom: 12px; }
+    button {
+      cursor: pointer;
+      border: none;
+      border-radius: 8px;
+      padding: 10px 14px;
+      font-weight: 600;
+      font-size: 0.95rem;
+    }
+    .btn-add { background: var(--primary); color: #fff; width: 100%; }
+    .btn-add:hover { background: var(--primary-dark); }
+    .cart-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: var(--card);
+      border-top: 1px solid var(--border);
+      padding: 12px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      box-shadow: 0 -2px 10px rgba(0,0,0,0.06);
+    }
+    .cart-info { font-size: 0.95rem; }
+    .cart-info strong { color: var(--primary-dark); }
+    .btn-wa {
+      background: var(--accent);
+      color: #fff;
+      white-space: nowrap;
+    }
+    .btn-clear {
+      background: transparent;
+      color: var(--muted);
+      font-size: 0.85rem;
+      text-decoration: underline;
+      padding: 6px;
+    }
+  </style>
 </head>
 <body>
-  <h1>Chi Spa Innovation</h1>
-  <p>Tienda en construcción.</p>
+  <header>
+    <h1>Chi Spa Innovation</h1>
+    <p>Catálogo oficial — Pide directo por WhatsApp</p>
+  </header>
+
+  <main class="container">
+    <div id="catalog" class="grid"></div>
+  </main>
+
+  <div class="cart-bar">
+    <div class="cart-info">
+      <span id="cart-count">0</span> productos · Total: <strong id="cart-total">$0</strong>
+      <button class="btn-clear" onclick="vaciarCarrito()">Vaciar</button>
+    </div>
+    <button class="btn-wa" onclick="enviarWhatsApp()">Pedir por WhatsApp</button>
+  </div>
+
+  <script>
+    // 1. Cambia este número por tu WhatsApp Business (código de país 57 + número, sin espacios ni +)
+    const WHATSAPP_NUMERO = "573232920669";
+
+    // 2. Edita aquí tus productos y precios
+    const PRODUCTOS = [
+      { id: 1, nombre: "Producto Ejemplo 1", descripcion: "Descripción breve del producto o servicio.", precio: 45000 },
+      { id: 2, nombre: "Producto Ejemplo 2", descripcion: "Descripción breve del producto o servicio.", precio: 68000 },
+      { id: 3, nombre: "Kit Especial Spa", descripcion: "Incluye 3 artículos para cuidado personal.", precio: 120000 }
+    ];
+
+    let carrito = [];
+
+    function formatoCOP(valor) {
+      return "$" + valor.toLocaleString("es-CO");
+    }
+
+    function renderCatalogo() {
+      const contenedor = document.getElementById("catalog");
+      contenedor.innerHTML = PRODUCTOS.map(p => `
+        <article class="card">
+          <div>
+            <h2>${p.nombre}</h2>
+            <p>${p.descripcion}</p>
+            <div class="price">${formatoCOP(p.precio)}</div>
+          </div>
+          <button class="btn-add" onclick="agregarAlCarrito(${p.id})">Agregar al carrito</button>
+        </article>
+      `).join("");
+    }
+
+    function agregarAlCarrito(id) {
+      const producto = PRODUCTOS.find(p => p.id === id);
+      const existente = carrito.find(item => item.id === id);
+      if (existente) {
+        existente.cantidad++;
+      } else {
+        carrito.push({ ...producto, cantidad: 1 });
+      }
+      actualizarCarrito();
+    }
+
+    function vaciarCarrito() {
+      carrito = [];
+      actualizarCarrito();
+    }
+
+    function actualizarCarrito() {
+      const totalItems = carrito.reduce((acc, item) => acc + item.cantidad, 0);
+      const totalPrecio = carrito.reduce((acc, item) => acc + item.precio * item.cantidad, 0);
+      document.getElementById("cart-count").textContent = totalItems;
+      document.getElementById("cart-total").textContent = formatoCOP(totalPrecio);
+    }
+
+    function enviarWhatsApp() {
+      if (carrito.length === 0) {
+        alert("Agrega al menos un producto al carrito primero.");
+        return;
+      }
+      const lineas = carrito.map(item =>
+        • ${item.cantidad}x ${item.nombre} (${formatoCOP(item.precio * item.cantidad)})
+      ).join("\n");
+      const total = carrito.reduce((acc, item) => acc + item.precio * item.cantidad, 0);
+      const mensaje = Hola, quiero hacer el siguiente pedido en Chi Spa Innovation:\n\n${lineas}\n\nTotal: ${formatoCOP(total)};
+      const url = https://wa.me/${WHATSAPP_NUMERO}?text=${encodeURIComponent(mensaje)};
+      window.open(url, "_blank");
+    }
+
+    renderCatalogo();
+  </script>
 </body>
 </html>
