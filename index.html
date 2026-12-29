@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Chi Spa Innovation — Tienda Online</title>
+  <title>Chi Spa Innovation - Tienda Online</title>
   <style>
     :root {
       --bg: #faf7f5;
@@ -31,11 +31,7 @@
     }
     header h1 { font-size: 1.8rem; color: var(--primary-dark); }
     header p { color: var(--muted); font-size: 0.95rem; margin-top: 4px; }
-    .container {
-      max-width: 1000px;
-      margin: 24px auto;
-      padding: 0 16px;
-    }
+    .container { max-width: 1000px; margin: 24px auto; padding: 0 16px; }
     .grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
@@ -80,11 +76,7 @@
     }
     .cart-info { font-size: 0.95rem; }
     .cart-info strong { color: var(--primary-dark); }
-    .btn-wa {
-      background: var(--accent);
-      color: #fff;
-      white-space: nowrap;
-    }
+    .btn-wa { background: var(--accent); color: #fff; white-space: nowrap; }
     .btn-clear {
       background: transparent;
       color: var(--muted);
@@ -97,7 +89,7 @@
 <body>
   <header>
     <h1>Chi Spa Innovation</h1>
-    <p>Catálogo oficial — Pide directo por WhatsApp</p>
+    <p>Catalogo oficial - Pide directo por WhatsApp</p>
   </header>
 
   <main class="container">
@@ -107,49 +99,50 @@
   <div class="cart-bar">
     <div class="cart-info">
       <span id="cart-count">0</span> productos · Total: <strong id="cart-total">$0</strong>
-      <button class="btn-clear" onclick="vaciarCarrito()">Vaciar</button>
+      <button class="btn-clear" type="button" onclick="vaciarCarrito()">Vaciar</button>
     </div>
-    <button class="btn-wa" onclick="enviarWhatsApp()">Pedir por WhatsApp</button>
+    <button class="btn-wa" type="button" onclick="enviarWhatsApp()">Pedir por WhatsApp</button>
   </div>
 
   <script>
-    // 1. Cambia este número por tu WhatsApp Business (código de país 57 + número, sin espacios ni +)
     const WHATSAPP_NUMERO = "573232920669";
 
-    // 2. Edita aquí tus productos y precios
     const PRODUCTOS = [
-      { id: 1, nombre: "Producto Ejemplo 1", descripcion: "Descripción breve del producto o servicio.", precio: 45000 },
-      { id: 2, nombre: "Producto Ejemplo 2", descripcion: "Descripción breve del producto o servicio.", precio: 68000 },
-      { id: 3, nombre: "Kit Especial Spa", descripcion: "Incluye 3 artículos para cuidado personal.", precio: 120000 }
+      { id: 1, nombre: "Producto Ejemplo 1", descripcion: "Descripcion breve del producto o servicio.", precio: 45000 },
+      { id: 2, nombre: "Producto Ejemplo 2", descripcion: "Descripcion breve del producto o servicio.", precio: 68000 },
+      { id: 3, nombre: "Kit Especial Spa", descripcion: "Incluye 3 articulos para cuidado personal.", precio: 120000 }
     ];
 
     let carrito = [];
 
     function formatoCOP(valor) {
-      return "$" + valor.toLocaleString("es-CO");
+      return "$" + Number(valor).toLocaleString("es-CO");
     }
 
     function renderCatalogo() {
       const contenedor = document.getElementById("catalog");
-      contenedor.innerHTML = PRODUCTOS.map(p => `
-        <article class="card">
-          <div>
-            <h2>${p.nombre}</h2>
-            <p>${p.descripcion}</p>
-            <div class="price">${formatoCOP(p.precio)}</div>
-          </div>
-          <button class="btn-add" onclick="agregarAlCarrito(${p.id})">Agregar al carrito</button>
-        </article>
-      `).join("");
+      contenedor.innerHTML = PRODUCTOS.map(function (p) {
+        return (
+          '<article class="card">' +
+            '<div>' +
+              '<h2>' + p.nombre + '</h2>' +
+              '<p>' + p.descripcion + '</p>' +
+              '<div class="price">' + formatoCOP(p.precio) + '</div>' +
+            '</div>' +
+            '<button class="btn-add" type="button" onclick="agregarAlCarrito(' + p.id + ')">Agregar al carrito</button>' +
+          '</article>'
+        );
+      }).join("");
     }
 
     function agregarAlCarrito(id) {
-      const producto = PRODUCTOS.find(p => p.id === id);
-      const existente = carrito.find(item => item.id === id);
+      const producto = PRODUCTOS.find(function (p) { return p.id === id; });
+      if (!producto) return;
+      const existente = carrito.find(function (item) { return item.id === id; });
       if (existente) {
-        existente.cantidad++;
+        existente.cantidad += 1;
       } else {
-        carrito.push({ ...producto, cantidad: 1 });
+        carrito.push({ id: producto.id, nombre: producto.nombre, precio: producto.precio, cantidad: 1 });
       }
       actualizarCarrito();
     }
@@ -160,9 +153,9 @@
     }
 
     function actualizarCarrito() {
-      const totalItems = carrito.reduce((acc, item) => acc + item.cantidad, 0);
-      const totalPrecio = carrito.reduce((acc, item) => acc + item.precio * item.cantidad, 0);
-      document.getElementById("cart-count").textContent = totalItems;
+      const totalItems = carrito.reduce(function (acc, item) { return acc + item.cantidad; }, 0);
+      const totalPrecio = carrito.reduce(function (acc, item) { return acc + item.precio * item.cantidad; }, 0);
+      document.getElementById("cart-count").textContent = String(totalItems);
       document.getElementById("cart-total").textContent = formatoCOP(totalPrecio);
     }
 
@@ -171,13 +164,13 @@
         alert("Agrega al menos un producto al carrito primero.");
         return;
       }
-      const lineas = carrito.map(item =>
-        • ${item.cantidad}x ${item.nombre} (${formatoCOP(item.precio * item.cantidad)})
-      ).join("\n");
-      const total = carrito.reduce((acc, item) => acc + item.precio * item.cantidad, 0);
-      const mensaje = Hola, quiero hacer el siguiente pedido en Chi Spa Innovation:\n\n${lineas}\n\nTotal: ${formatoCOP(total)};
-      const url = https://wa.me/${WHATSAPP_NUMERO}?text=${encodeURIComponent(mensaje)};
-      window.open(url, "_blank");
+      const lineas = carrito.map(function (item) {
+        return "- " + item.cantidad + "x " + item.nombre + " (" + formatoCOP(item.precio * item.cantidad) + ")";
+      }).join("\n");
+      const total = carrito.reduce(function (acc, item) { return acc + item.precio * item.cantidad; }, 0);
+      const mensaje = "Hola, quiero hacer el siguiente pedido en Chi Spa Innovation:\n\n" + lineas + "\n\nTotal: " + formatoCOP(total);
+      const url = "https://wa.me/" + WHATSAPP_NUMERO + "?text=" + encodeURIComponent(mensaje);
+      window.open(url, "_blank", "noopener,noreferrer");
     }
 
     renderCatalogo();
