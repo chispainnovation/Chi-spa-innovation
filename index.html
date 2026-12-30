@@ -215,7 +215,7 @@
 
   <div class="catalogo" id="catalogo"></div>
 
-<script>
+  <script>
     const telefonoWhatsApp = "573232920669";
 
     const productos = [
@@ -242,7 +242,7 @@
         descripcion: "Reducción de liquidos y relajación (Disponible solo en la ciudad de Bogotá, el costo del domicilio depende de la localidad y no se incluye en el valor del servicio).", 
         precio: 90000, 
         imagen: "https://images.unsplash.com/photo-1544161515-4ab6ce6db874?auto=format&fit=crop&w=600&q=80" 
-     },
+      },
       { 
         id: 4, 
         categoria: "Medicamentos homeopáticos y servicios",
@@ -256,17 +256,100 @@
         categoria: "Medicamentos homeopáticos y servicios",
         nombre: "Drenaje Linfatico", 
         descripcion: "Reducción de liquidos y relajación (Disponible solo en la ciudad de Bogotá, el costo del domicilio depende de la localidad y no se incluye en el valor del servicio).", 
-        precio: 90000, 
-  id: 6, 
+        precio: 90000,
+        imagen: "https://images.unsplash.com/photo-1544161515-4ab6ce6db874?auto=format&fit=crop&w=600&q=80"
+      },
+      { 
+        id: 6, 
         categoria: "Medicamentos homeopáticos y servicios",
         nombre: "Drenaje Linfatico", 
         descripcion: "Reducción de liquidos y relajación (Disponible solo en la ciudad de Bogotá).", 
         precio: 90000, 
         imagen: "https://images.unsplash.com/photo-1544161515-4ab6ce6db874?auto=format&fit=crop&w=600&q=80" 
+      },
+      { 
+        id: 7, 
+        categoria: "Desayuno sorpresa",
+        nombre: "Kit de donas", 
+        descripcion: "Cajita de donas x3; Té hatsu; Vela aromática", 
+        precio: 94900, 
+        imagen: "https://i.imgur.com/lDiG6za.png" 
+      },
+      { 
+        id: 8, 
+        categoria: "Desayuno sorpresa",
+        nombre: "Bandejita de sal", 
+        descripcion: "Nuggets de pollo; Galletas de hojaldre; Porción de queso mozzarella; porción de jamón pietrán; Sándwich con jamón pietrán, queso mozzarella, lechuga y salsa de la casa. Bandeja decorada, globos, tarjeta o mensaje", 
+        precio: 109900, 
+        imagen: "https://i.imgur.com/oPKUkKO.png" 
+      },
+      { 
+        id: 9, 
+        categoria: "Desayuno sorpresa",
+        nombre: "Bandejita dulce", 
+        descripcion: "Gomitas trululú en tres presentaciones; Moritas; Masmelos; Bombones de chocolates bianchi; Burbujet; Bandeja decorada, globos, tarjeta o mensaje", 
+        precio: 109900, 
+        imagen: "https://i.imgur.com/lthMJ9w.png" 
+      },
+      { 
+        id: 10, 
+        categoria: "Desayuno sorpresa",
+        nombre: "Detalle sorpresa", 
+        descripcion: "Lata de coca-cola; Maní personal la especial; Chocolates ferrero rocher x3 und.; Barra de cereal; Paquete de gomitas trululu; Manzana; Cerveza coronita 210ml; Brownie; Sandwich con jamón pietrán, queso mozzarella, lechuga y salsa de la casa.; Peluche; Huacal decorado, globos, tarjeta o mensaje", 
+        precio: 155000, 
+        imagen: "https://i.imgur.com/RhNZSpH.png" 
+      },
+      { 
+        id: 11, 
+        categoria: "Desayuno sorpresa",
+        nombre: "Detalle dulce", 
+        descripcion: "Peluche; papitas margarita; Doritos; uvas cubiertas de chocolate; Chocolatina Jumbo; Brownie; Sándwich de jamón pietrán, queso mozzarella, lechuga y salsa de la casa; Coca-Cola en lata; Galleta jet; Galletas bridge; Huacal decorado, globos, tarjeta o mensaje", 
+        precio: 155000, 
+        imagen: "https://i.imgur.com/IjlemOc.png" 
+      },
+      { 
+        id: 12, 
+        categoria: "Desayuno sorpresa",
+        nombre: "Arreglo floral rosas encantadoras", 
+        descripcion: "Arreglo floral; Caja decorada, globos, tarjeta o mensaje", 
+        precio: 155000, 
+        imagen: "https://i.imgur.com/IZblKVW.png" 
+      },
+      { 
+        id: 13, 
+        categoria: "Desayuno sorpresa",
+        nombre: "Arreglo floral de 24 rosas", 
+        descripcion: "24 rosas; canasta decorada, globos, mensaje o tarjeta.", 
+        precio: 165000, 
+        imagen: "https://i.imgur.com/uTzP0rq.png" 
+      },
+      { 
+        id: 14, 
+        categoria: "Desayuno sorpresa",
+        nombre: "Detalle abrazo rosa", 
+        descripcion: "Arreglo floral; Peluche; Cheesecake; Huacal de madera decorado, globos, tarjeta o mensaje.", 
+        precio: 160000, 
+        imagen: "https://i.imgur.com/8QwjeKi.png" 
+      },
+      { 
+        id: 15, 
+        categoria: "Desayuno sorpresa",
+        nombre: "Caja corazón y Baileys", 
+        descripcion: "Media botella de Baileys.; Chocolates Ferrero Rocher x6.; 24 rosas; Caja en forma de corazón decorada, globo, tarjeta o mensaje", 
+        precio: 300000, 
+        imagen: "https://i.imgur.com/er3He3H.png" 
+      },
+      { 
+        id: 16, 
+        categoria: "Desayuno sorpresa",
+        nombre: "Bandeja de carnes ejecutiva", 
+        descripcion: "Mini tabla de quesos; Vino gato negro media botella; Chocolatina Mont Blanc; Envase con frutos secos; Copa de cristal; Caja de madera, Tarjeta o mensaje", 
+        precio: 177900, 
+        imagen: "https://i.imgur.com/YTwKIYt.png" 
       }
     ];
-  
-    const contenedor = document.getElementById ("catalogo");
+
+    const contenedor = document.getElementById("catalogo");
 
     function formatearPrecio(valor) {
       return "$" + valor.toLocaleString("es-CO");
