@@ -215,7 +215,7 @@
 
   <div class="catalogo" id="catalogo"></div>
 
-  <script>
+<script>
     const telefonoWhatsApp = "573232920669";
 
     const productos = [
@@ -254,35 +254,38 @@
     function mostrarProductos(lista) {
       contenedor.innerHTML = "";
       if (lista.length === 0) {
-        contenedor.innerHTML = <p class="mensaje-vacio">Próximamente agregaremos productos en esta categoría.</p>;
+        contenedor.innerHTML = '<p class="mensaje-vacio">Próximamente agregaremos productos en esta categoría.</p>';
         return;
       }
-      lista.forEach(producto => {
+      lista.forEach(function(producto) {
         const mensaje = encodeURIComponent(
-          Hola Chi Spa Innovation, estoy interesado en: ${producto.nombre} (${formatearPrecio(producto.precio)}).
+          "Hola Chi Spa Innovation, estoy interesado en: " + producto.nombre + " (" + formatearPrecio(producto.precio) + ")."
         );
-        contenedor.innerHTML += `
-          <div class="tarjeta">
-            <img src="${producto.imagen}" alt="${producto.nombre}" referrerpolicy="no-referrer">
-            <div class="info">
-              <span class="etiqueta-categoria">${producto.categoria}</span>
-              <h3>${producto.nombre}</h3>
-              <p>${producto.descripcion}</p>
-              <div class="precio">${formatearPrecio(producto.precio)}</div>
-              <a href="https://wa.me/${telefonoWhatsApp}?text=${mensaje}" target="_blank" class="btn-whatsapp">Pedir por WhatsApp</a>
-            </div>
-          </div>
-        `;
+        contenedor.innerHTML +=
+          '<div class="tarjeta">' +
+            '<img src="' + producto.imagen + '" alt="' + producto.nombre + '" referrerpolicy="no-referrer">' +
+            '<div class="info">' +
+              '<span class="etiqueta-categoria">' + producto.categoria + '</span>' +
+              '<h3>' + producto.nombre + '</h3>' +
+              '<p>' + producto.descripcion + '</p>' +
+              '<div class="precio">' + formatearPrecio(producto.precio) + '</div>' +
+              '<a href="https://wa.me/' + telefonoWhatsApp + '?text=' + mensaje + '" target="_blank" class="btn-whatsapp">Pedir por WhatsApp</a>' +
+            '</div>' +
+          '</div>';
       });
     }
 
     function filtrarProductos(categoria, boton) {
-      document.querySelectorAll(".btn-categoria").forEach(btn => btn.classList.remove("activo"));
+      document.querySelectorAll(".btn-categoria").forEach(function(btn) {
+        btn.classList.remove("activo");
+      });
       boton.classList.add("activo");
       if (categoria === "Todos") {
         mostrarProductos(productos);
       } else {
-        mostrarProductos(productos.filter(p => p.categoria === categoria));
+        mostrarProductos(productos.filter(function(p) {
+          return p.categoria === categoria;
+        }));
       }
     }
 
