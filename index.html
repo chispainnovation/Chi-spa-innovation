@@ -1,417 +1,536 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang=”es”>
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Chi Spa Innovation - Catálogo</title>
-<style>
-* {
-box-sizing: border-box;
-margin: 0;
-padding: 0;
-font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-}
-​body {
-background-color: #f4f7f6;
-color: #333;
-padding-bottom: 50px;
-}
-​header {
-background-color: #2e6b5e;
-color: white;
-text-align: center;
-padding: 25px 15px;
-box-shadow: 0 2px 5px rgba(0,0,0,0.1);
-}
-​header h1 {
-font-size: 2rem;
-margin-bottom: 5px;
-}
-​/* Estilos del menú de categorías */
-.menu-categorias {
-display: flex;
-justify-content: center;
-flex-wrap: wrap;
-gap: 10px;
-padding: 20px 15px;
-background-color: #fff;
-box-shadow: 0 2px 4px rgba(0,0,0,0.05);
-margin-bottom: 25px;
-}
-​.btn-categoria {
-padding: 10px 18px;
-border: 2px solid #2e6b5e;
-background-color: transparent;
-color: #2e6b5e;
-border-radius: 25px;
-cursor: pointer;
-font-weight: bold;
-transition: all 0.3s ease;
-}
-​.btn-categoria:hover,
-.btn-categoria.activo {
-background-color: #2e6b5e;
-color: white;
-}
-​/* Contenedor de productos */
-.catalogo {
-display: grid;
-grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-gap: 20px;
-max-width: 1100px;
-margin: 0 auto;
-padding: 0 15px;
-}
-​.tarjeta {
-background: white;
-border-radius: 12px;
-overflow: hidden;
-box-shadow: 0 4px 10px rgba(0,0,0,0.08);
-display: flex;
-flex-direction: column;
-justify-content: space-between;
-transition: transform 0.2s;
-}
-​.tarjeta:hover {
-transform: translateY(-4px);
-}
-​.tarjeta img {
-width: 100%;
-height: 220px;
-object-fit: cover;
-background-color: #eee;
-}
-​.info {
-padding: 15px;
-flex-grow: 1;
-display: flex;
-flex-direction: column;
-}
-​.etiqueta-categoria {
-font-size: 0.75rem;
-color: #2e6b5e;
-background-color: #e6f2ef;
-padding: 4px 8px;
-border-radius: 6px;
-display: inline-block;
-margin-bottom: 8px;
-align-self: flex-start;
-font-weight: 600;
-}
-​.info h3 {
-font-size: 1.25rem;
-margin-bottom: 8px;
-color: #222;
-}
-​.info p {
-font-size: 0.9rem;
-color: #666;
-margin-bottom: 15px;
-line-height: 1.4;
-flex-grow: 1;
-}
-​.precio {
-font-size: 1.3rem;
-font-weight: bold;
-color: #2e6b5e;
-margin-bottom: 15px;
-}
-​.btn-whatsapp {
-display: block;
-width: 100%;
-text-align: center;
-background-color: #25D366;
-color: white;
-text-decoration: none;
-padding: 12px;
-border-radius: 8px;
-font-weight: bold;
-transition: background-color 0.2s;
-}
-​.btn-whatsapp:hover {
-background-color: #1ebe57;
-}
-​.mensaje-vacio {
-grid-column: 1 / -1;
-text-align: center;
-padding: 40px;
-color: #666;
-font-size: 1.1rem;
-}
-</style>
+  <meta charset=”UTF-8”>
+  <meta name=”viewport” content=”width=device-width, initial-scale=1.0”>
+  <title>Chi Spa Innovation – Catálogo</title>
+  <style>
+•	{
+      Box-sizing: border-box;
+      Margin: 0;
+      Padding: 0;
+      Font-family: ‘Segoe UI’, Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    Body {
+      Background-color: #f1f7f5;
+      Background-image: radial-gradient(#dcece6 1px, transparent 1px), url(‘https://i.imgur.com/7xjpgx348aee.jpg’);
+      Background-size: 20px 20px, 350px auto;
+      Background-position: 0 0, center 120%;
+      Background-repeat: repeat, no-repeat;
+      Background-attachment: fixed;
+      Color: #2b443e;
+      Padding-bottom: 60px;
+    }
+
+    /* Marca de agua sutil en el fondo */
+    Body::before {
+      Content: “”;
+      Position: fixed;
+      Top: 0;
+      Left: 0;
+      Width: 100%;
+      Height: 100%;
+      Background-image: url(‘https://i.imgur.com/7xjpgx348aee.jpg’);
+      Background-repeat: no-repeat;
+      Background-position: center 60%;
+      Background-size: 500px auto;
+      Opacity: 0.035; /* Muy sutil para que no estorbe */
+      z-index: -1;
+      pointer-events: none;
+    }
+
+    /* Encabezado con logo */
+    Header {
+      Background: linear-gradient(135deg, #ffffff 0%, #eef6f3 100%);
+      Text-align: center;
+      Padding: 30px 20px;
+      Box-shadow: 0 4px 15px rgba(46, 107, 94, 0.08);
+      Border-bottom: 2px solid #d4eae2;
+    }
+
+    .header-logo {
+      Max-width: 150px;
+      Height: auto;
+      Margin-bottom: 12px;
+      Display: block;
+      Margin-left: auto;
+      Margin-right: auto;
+    }
+
+    Header h1 {
+      Font-size: 2.1rem;
+      Color: #2e6b5e;
+      Font-weight: 700;
+      Letter-spacing: 1px;
+      Margin-bottom: 4px;
+    }
+
+    Header p {
+      Font-size: 0.95rem;
+      Color: #557d72;
+      Font-style: italic;
+    }
+
+    /* Menú de categorías mejorado */
+    .menu-categorias {
+      Display: flex;
+      Justify-content: center;
+      Flex-wrap: wrap;
+      Gap: 12px;
+      Padding: 22px 15px;
+      Background-color: rgba(255, 255, 255, 0.92);
+      Backdrop-filter: blur(5px);
+      Box-shadow: 0 3px 8px rgba(46, 107, 94, 0.05);
+      Margin-bottom: 30px;
+      Position: sticky;
+      Top: 0;
+      z-index: 100;
+      border-bottom: 1px solid #e1eee9;
+    }
+
+    .btn-categoria {
+      Padding: 11px 20px;
+      Border: 2px solid #4ª9fb5;
+      Background-color: white;
+      Color: #2e6b5e;
+      Border-radius: 30px;
+      Cursor: pointer;
+      Font-weight: 600;
+      Font-size: 0.9rem;
+      Transition: all 0.3s cubic-bezier(0.165, 0.84, 0.44, 1);
+      Box-shadow: 0 2px 4px rgba(0,0,0,0.03);
+    }
+
+    .btn-categoria:hover {
+      Background-color: #f0f7f5;
+      Border-color: #2e6b5e;
+      Transform: translateY(-1px);
+    }
+
+    .btn-categoria.activo {
+      Background-color: #2e6b5e;
+      Border-color: #2e6b5e;
+      Color: white;
+      Box-shadow: 0 4px 10px rgba(46, 107, 94, 0.25);
+    }
+
+    /* Contenedor de productos */
+    .catalogo {
+      Display: grid;
+      Grid-template-columns: repeat(auto-fill, minmax(285px, 1fr));
+      Gap: 25px;
+      Max-width: 1150px;
+      Margin: 0 auto;
+      Padding: 0 20px;
+    }
+
+    .tarjeta {
+      Background: white;
+      Border-radius: 16px;
+      Overflow: hidden;
+      Box-shadow: 0 5px 15px rgba(46, 107, 94, 0.06);
+      Display: flex;
+      Flex-direction: column;
+      Justify-content: space-between;
+      Transition: all 0.3s cubic-bezier(0.165, 0.84, 0.44, 1);
+      Border: 1px solid rgba(46, 107, 94, 0.08);
+    }
+
+    .tarjeta:hover {
+      Transform: translateY(-6px);
+      Box-shadow: 0 10px 22px rgba(46, 107, 94, 0.12);
+    }
+
+    .tarjeta img {
+      Width: 100%;
+      Height: 230px;
+      Object-fit: cover;
+      Background-color: #eef4f1;
+      Border-bottom: 1px solid #f0f6f3;
+    }
+
+    .info {
+      Padding: 18px;
+      Flex-grow: 1;
+      Display: flex;
+      Flex-direction: column;
+    }
+
+    .etiqueta-categoria {
+      Font-size: 0.72rem;
+      Color: #2e6b5e;
+      Background-color: #e6f3ee;
+      Padding: 4px 10px;
+      Border-radius: 20px;
+      Display: inline-block;
+      Margin-bottom: 10px;
+      Align-self: flex-start;
+      Font-weight: 700;
+      Text-transform: uppercase;
+      Letter-spacing: 0.5px;
+      Border: 1px solid #d2e8de;
+    }
+
+    .info h3 {
+      Font-size: 1.25rem;
+      Margin-bottom: 8px;
+      Color: #1e3a33;
+      Font-weight: 700;
+    }
+
+    .info p {
+      Font-size: 0.88rem;
+      Color: #556c65;
+      Margin-bottom: 18px;
+      Line-height: 1.45;
+      Flex-grow: 1;
+    }
+
+    .precio {
+      Font-size: 1.35rem;
+      Font-weight: 700;
+      Color: #2e6b5e;
+      Margin-bottom: 15px;
+    }
+
+    .btn-whatsapp {
+      Display: flex;
+      Align-items: center;
+      Justify-content: center;
+      Gap: 8px;
+      Width: 100%;
+      Text-align: center;
+      Background-color: #25D366;
+      Color: white;
+      Text-decoration: none;
+      Padding: 12px;
+      Border-radius: 10px;
+      Font-weight: bold;
+      Font-size: 0.95rem;
+      Transition: background-color 0.2s, transform 0.1s;
+      Box-shadow: 0 3px 8px rgba(37, 211, 102, 0.2);
+    }
+
+    .btn-whatsapp:hover {
+      Background-color: #1ebe57;
+      Transform: translateY(-1px);
+    }
+
+    .mensaje-vacio {
+      Grid-column: 1 / -1;
+      Text-align: center;
+      Padding: 50px 20px;
+      Color: #557d72;
+      Font-size: 1.1rem;
+      Background: rgba(255, 255, 255, 0.7);
+      Border-radius: 12px;
+      Border: 1px dashed #b8d6cb;
+    }
+  </style>
 </head>
 <body>
-​<header>
-<h1>Chi Spa Innovation</h1>
-<p>Bienestar, salud y estilo en un solo lugar</p>
-</header>
-​<!-- Menú de categorías -->
-<div class="menu-categorias">
-<button class="btn-categoria activo" onclick="filtrarProductos('Todos', this)">Todos</button>
-<button class="btn-categoria" onclick="filtrarProductos('Medicamentos homeopáticos y servicios', this)">Medicamentos homeopáticos y servicios</button>
-<button class="btn-categoria" onclick="filtrarProductos('Ropa', this)">Ropa</button>
-<button class="btn-categoria" onclick="filtrarProductos('Detalles', this)">Detalles</button>
-<button class="btn-categoria" onclick="filtrarProductos('Desayuno sorpresa', this)">Desayuno sorpresa</button>
-</div>
-​<!-- Contenedor del catálogo -->
-<div class="catalogo" id="catalogo"></div>
-​<script>
-// Reemplaza con tu número de WhatsApp (código de país 57, sin el +)
-const telefonoWhatsApp = "573232920669";
-​const productos = [
-// CATEGORÍA: Medicamentos homeopáticos y servicios (3 existentes + espacios para editar)
-{
-id: 1,
-categoria: "Medicamentos homeopáticos y servicios",
-nombre: "Vitamina C",
-descripcion: "Alimento en polvo 600g, ideal para fortalecer el sistema inmunológico.",
-precio: 88000,
-imagen: "https://i.imgur.com/hD8NU4S.jpeg"
-},
-{
-id: 2,
-categoria: "Medicamentos homeopáticos y servicios",
-nombre: "Fibra Fibcol",
-descripcion: "Tarro 300 Grs, favorece la digestión, ayuda a controlar el peso.",
-precio: 68000,
-imagen: "https://i.imgur.com/vNDPI6S.jpeg"
-},
-{
-id: 3,
-categoria: "Medicamentos homeopáticos y servicios",
-nombre: "Drenaje Linfatico",
-descripcion: "Reducción de liquidos y relajación (Disponible solo en la ciudad de Bogotá, el costo del domicilio se calcula de acuerdo a la localidad y no se incluye en el valor del servicio).",
-precio: 90000,
-imagen: "https://images.unsplash.com/photo-1544161515-4ab6ce6db874?auto=format&fit=crop&w=600&q=80"
-},
-// Espacios listos para rellenar (puedes duplicar estos bloques)
-{
-id: 4,
-categoria: "Medicamentos homeopáticos y servicios",
-nombre: "Nombre del producto 4",
-descripcion: "Descripción corta del producto.",
-precio: 0,
-imagen: "https://via.placeholder.com/600x400"
-},
-{
-id: 5,
-categoria: "Medicamentos homeopáticos y servicios",
-nombre: "Nombre del producto 5",
-descripcion: "Descripción corta del producto.",
-precio: 0,
-imagen: "https://via.placeholder.com/600x400"
-},
-{
-id: 6,
-categoria: "Medicamentos homeopáticos y servicios",
-nombre: "Nombre del producto 6",
-descripcion: "Descripción corta del producto.",
-precio: 0,
-imagen: "https://via.placeholder.com/600x400"
-},
-{
-id: 7,
-categoria: "Medicamentos homeopáticos y servicios",
-nombre: "Nombre del producto 7",
-descripcion: "Descripción corta del producto.",
-precio: 0,
-imagen: "https://via.placeholder.com/600x400"
-},
-​// CATEGORÍA: Ropa (6 espacios para editar)
-{
-id: 8,
-categoria: "Ropa",
-nombre: "Prenda 1",
-descripcion: "Descripción de la prenda.",
-precio: 0,
-imagen: "https://via.placeholder.com/600x400"
-},
-{
-id: 9,
-categoria: "Ropa",
-nombre: "Prenda 2",
-descripcion: "Descripción de la prenda.",
-precio: 0,
-imagen: "https://via.placeholder.com/600x400"
-},
-{
-id: 10,
-categoria: "Ropa",
-nombre: "Prenda 3",
-descripcion: "Descripción de la prenda.",
-precio: 0,
-imagen: "https://via.placeholder.com/600x400"
-},
-{
-id: 11,
-categoria: "Ropa",
-nombre: "Prenda 4",
-descripcion: "Descripción de la prenda.",
-precio: 0,
-imagen: "https://via.placeholder.com/600x400"
-},
-{
-id: 12,
-categoria: "Ropa",
-nombre: "Prenda 5",
-descripcion: "Descripción de la prenda.",
-precio: 0,
-imagen: "https://via.placeholder.com/600x400"
-},
-{
-id: 13,
-categoria: "Ropa",
-nombre: "Prenda 6",
-descripcion: "Descripción de la prenda.",
-precio: 0,
-imagen: "https://via.placeholder.com/600x400"
-},
-​// CATEGORÍA: Detalles (6 espacios para editar)
-{
-id: 14,
-categoria: "Detalles",
-nombre: "Detalle 1",
-descripcion: "Descripción del detalle.",
-precio: 0,
-imagen: "https://via.placeholder.com/600x400"
-},
-{
-id: 15,
-categoria: "Detalles",
-nombre: "Detalle 2",
-descripcion: "Descripción del detalle.",
-precio: 0,
-imagen: "https://via.placeholder.com/600x400"
-},
-{
-id: 16,
-categoria: "Detalles",
-nombre: "Detalle 3",
-descripcion: "Descripción del detalle.",
-precio: 0,
-imagen: "https://via.placeholder.com/600x400"
-},
-{
-id: 17,
-categoria: "Detalles",
-nombre: "Detalle 4",
-descripcion: "Descripción del detalle.",
-precio: 0,
-imagen: "https://via.placeholder.com/600x400"
-},
-{
-id: 18,
-categoria: "Detalles",
-nombre: "Detalle 5",
-descripcion: "Descripción del detalle.",
-precio: 0,
-imagen: "https://via.placeholder.com/600x400"
-},
-{
-id: 19,
-categoria: "Detalles",
-nombre: "Detalle 6",
-descripcion: "Descripción del detalle.",
-precio: 0,
-imagen: "https://via.placeholder.com/600x400"
-},
-​// CATEGORÍA: Desayuno sorpresa (6 espacios para editar)
-{
-id: 20,
-categoria: "Desayuno sorpresa",
-nombre: "Desayuno 1",
-descripcion: "Descripción del desayuno sorpresa.",
-precio: 0,
-imagen: "https://via.placeholder.com/600x400"
-},
-{
-id: 21,
-categoria: "Desayuno sorpresa",
-nombre: "Desayuno 2",
-descripcion: "Descripción del desayuno sorpresa.",
-precio: 0,
-imagen: "https://via.placeholder.com/600x400"
-},
-{
-id: 22,
-categoria: "Desayuno sorpresa",
-nombre: "Desayuno 3",
-descripcion: "Descripción del desayuno sorpresa.",
-precio: 0,
-imagen: "https://via.placeholder.com/600x400"
-},
-{
-id: 23,
-categoria: "Desayuno sorpresa",
-nombre: "Desayuno 4",
-descripcion: "Descripción del desayuno sorpresa.",
-precio: 0,
-imagen: "https://via.placeholder.com/600x400"
-},
-{
-id: 24,
-categoria: "Desayuno sorpresa",
-nombre: "Desayuno 5",
-descripcion: "Descripción del desayuno sorpresa.",
-precio: 0,
-imagen: "https://via.placeholder.com/600x400"
-},
-{
-id: 25,
-categoria: "Desayuno sorpresa",
-nombre: "Desayuno 6",
-descripcion: "Descripción del desayuno sorpresa.",
-precio: 0,
-imagen: "https://via.placeholder.com/600x400"
-}
-];
-​const contenedor = document.getElementById("catalogo");
-​function formatearPrecio(valor) {
-return "$" + valor.toLocaleString("es-CO");
-}
-​function mostrarProductos(lista) {
-contenedor.innerHTML = "";
-​if (lista.length === 0) {
-contenedor.innerHTML = <p class="mensaje-vacio">Próximamente agregaremos productos en esta categoría.</p>;
-return;
-}
-​lista.forEach(producto => {
-// Solo genera el botón de WhatsApp si el precio es mayor a 0
-const esProductoValido = producto.precio > 0;
-​let botonWhatsApp = "";
-let precioTexto = "Consultar precio";
-​if (esProductoValido) {
-precioTexto = formatearPrecio(producto.precio);
-const mensaje = encodeURIComponent(
-Hola Chi Spa Innovation, estoy interesado en: ${producto.nombre} (${formatearPrecio(producto.precio)}).
-);
-const enlaceWhatsApp = https://wa.me/${telefonoWhatsApp}?text=${mensaje};
-botonWhatsApp = <a href="${enlaceWhatsApp}" target="_blank" class="btn-whatsapp">Pedir por WhatsApp</a>;
-} else {
-const mensajeConsulta = encodeURIComponent(
-Hola Chi Spa Innovation, quisiera información sobre: ${producto.nombre}.
-);
-botonWhatsApp = <a href="https://wa.me/${telefonoWhatsApp}?text=${mensajeConsulta}" target="_blank" class="btn-whatsapp" style="background-color: #555;">Consultar información</a>;
-}
-​const tarjeta = document.createElement("div");
-tarjeta.className = "tarjeta";
-​tarjeta.innerHTML = <img src="${producto.imagen}" alt="${producto.nombre}" referrerpolicy="no-referrer"> <div class="info"> <span class="etiqueta-categoria">${producto.categoria}</span> <h3>${producto.nombre}</h3> <p>${producto.descripcion}</p> <div class="precio">${precioTexto}</div> ${botonWhatsApp} </div>;
-​contenedor.appendChild(tarjeta);
-});
-}
-​function filtrarProductos(categoria, boton) {
-const botones = document.querySelectorAll(".btn-categoria");
-botones.forEach(btn => btn.classList.remove("activo"));
-boton.classList.add("activo");
-​if (categoria === "Todos") {
-mostrarProductos(productos);
-} else {
-const filtrados = productos.filter(p => p.categoria === categoria);
-mostrarProductos(filtrados);
-}
-}
-​// Mostrar todos al cargar
-mostrarProductos(productos);
-</script>
-​</body>
+
+  <header>
+    <!—Tu logotipo oficial 
+    <img src=https://i.imgur.com/7xjpgx348aee.jpg alt=”Chi Spa Innovation Logo” class=”header-logo” referrerpolicy=”no-referrer”>
+    <h1>CHI SPA INNOVATION</h1>
+    <p>Bienestar, salud y estilo en un solo lugar</p>
+  </header>
+
+  <!—Menú de categorías 
+  <div class=”menu-categorias”>
+    <button class=”btn-categoria activo” onclick=”filtrarProductos(‘Todos’, this)”>Todos</button>
+    <button class=”btn-categoria” onclick=”filtrarProductos(‘Medicamentos homeopáticos y servicios’, this)”>Medicamentos homeopáticos y servicios</button>
+    <button class=”btn-categoria” onclick=”filtrarProductos(‘Ropa’, this)”>Ropa</button>
+    <button class=”btn-categoria” onclick=”filtrarProductos(‘Detalles’, this)”>Detalles</button>
+    <button class=”btn-categoria” onclick=”filtrarProductos(‘Desayuno sorpresa’, this)”>Desayuno sorpresa</button>
+  </div>
+
+  <!—Contenedor del catálogo 
+  <div class=”catalogo” id=”catalogo”></div>
+
+  <script>
+    // Reemplaza con tu número de WhatsApp (código de país 57, sin el +)
+    Const telefonoWhatsApp = “573000000000”;
+
+    Const productos = [
+      // CATEGORÍA: Medicamentos homeopáticos y servicios (3 existentes + 4 espacios listos)
+      { 
+        Id: 1, 
+        Categoria: “Medicamentos homeopáticos y servicios”,
+        Nombre: “Vitamina C”, 
+        Descripcion: “Alimento en polvo 600g, ideal para fortalecer el sistema inmunológico.”, 
+        Precio: 88000, 
+        Imagen: https://i.imgur.com/hD8NU4S.jpeg 
+      },
+      { 
+        Id: 2, 
+        Categoria: “Medicamentos homeopáticos y servicios”,
+        Nombre: “Fibra Fibcol”, 
+        Descripcion: “Tarro 300 Grs, favorece la digestión, ayuda a controlar el peso.”, 
+        Precio: 68000, 
+        Imagen: https://i.imgur.com/vNDPI6S.jpeg 
+      },
+      { 
+        Id: 3, 
+        Categoria: “Medicamentos homeopáticos y servicios”,
+        Nombre: “Drenaje Linfatico”, 
+        Descripcion: “Reducción de líquidos y relajación (Disponible solo en la ciudad de Bogotá, el costo del domicilio se calcula de acuerdo a la localidad y no se incluye en el valor del servicio).”, 
+        Precio: 90000, 
+        Imagen: https://images.unsplash.com/photo-1544161515-4ab6ce6db874?auto=format&fit=crop&w=600&q=80 
+      },
+      { 
+        Id: 4, 
+        Categoria: “Medicamentos homeopáticos y servicios”,
+        Nombre: “Nombre del producto 4”, 
+        Descripcion: “Descripción corta del producto.”, 
+        Precio: 0, 
+        Imagen: https://via.placeholder.com/600x400 
+      },
+      { 
+        Id: 5, 
+        Categoria: “Medicamentos homeopáticos y servicios”,
+        Nombre: “Nombre del producto 5”, 
+        Descripcion: “Descripción corta del producto.”, 
+        Precio: 0, 
+        Imagen: https://via.placeholder.com/600x400 
+      },
+      { 
+        Id: 6, 
+        Categoria: “Medicamentos homeopáticos y servicios”,
+        Nombre: “Nombre del producto 6”, 
+        Descripcion: “Descripción corta del producto.”, 
+        Precio: 0, 
+        Imagen: https://via.placeholder.com/600x400 
+      },
+      { 
+        Id: 7, 
+        Categoria: “Medicamentos homeopáticos y servicios”,
+        Nombre: “Nombre del producto 7”, 
+        Descripcion: “Descripción corta del producto.”, 
+        Precio: 0, 
+        Imagen: https://via.placeholder.com/600x400 
+      },
+
+      // CATEGORÍA: Ropa (6 espacios)
+      { 
+        Id: 8, 
+        Categoria: “Ropa”,
+        Nombre: “Prenda 1”, 
+        Descripcion: “Descripción de la prenda.”, 
+        Precio: 0, 
+        Imagen: https://via.placeholder.com/600x400 
+      },
+      { 
+        Id: 9, 
+        Categoria: “Ropa”,
+        Nombre: “Prenda 2”, 
+        Descripcion: “Descripción de la prenda.”, 
+        Precio: 0, 
+        Imagen: https://via.placeholder.com/600x400 
+      },
+      { 
+        Id: 10, 
+        Categoria: “Ropa”,
+        Nombre: “Prenda 3”, 
+        Descripcion: “Descripción de la prenda.”, 
+        Precio: 0, 
+        Imagen: https://via.placeholder.com/600x400 
+      },
+      { 
+        Id: 11, 
+        Categoria: “Ropa”,
+        Nombre: “Prenda 4”, 
+        Descripcion: “Descripción de la prenda.”, 
+        Precio: 0, 
+        Imagen: https://via.placeholder.com/600x400 
+      },
+      { 
+        Id: 12, 
+        Categoria: “Ropa”,
+        Nombre: “Prenda 5”, 
+        Descripcion: “Descripción de la prenda.”, 
+        Precio: 0, 
+        Imagen: https://via.placeholder.com/600x400 
+      },
+      { 
+        Id: 13, 
+        Categoria: “Ropa”,
+        Nombre: “Prenda 6”, 
+        Descripcion: “Descripción de la prenda.”, 
+        Precio: 0, 
+        Imagen: https://via.placeholder.com/600x400 
+      },
+
+      // CATEGORÍA: Detalles (6 espacios)
+      { 
+        Id: 14, 
+        Categoria: “Detalles”,
+        Nombre: “Detalle 1”, 
+        Descripcion: “Descripción del detalle.”, 
+        Precio: 0, 
+        Imagen: https://via.placeholder.com/600x400 
+      },
+      { 
+        Id: 15, 
+        Categoria: “Detalles”,
+        Nombre: “Detalle 2”, 
+        Descripcion: “Descripción del detalle.”, 
+        Precio: 0, 
+        Imagen: https://via.placeholder.com/600x400 
+      },
+      { 
+        Id: 16, 
+        Categoria: “Detalles”,
+        Nombre: “Detalle 3”, 
+        Descripcion: “Descripción del detalle.”, 
+        Precio: 0, 
+        Imagen: https://via.placeholder.com/600x400 
+      },
+      { 
+        Id: 17, 
+        Categoria: “Detalles”,
+        Nombre: “Detalle 4”, 
+        Descripcion: “Descripción del detalle.”, 
+        Precio: 0, 
+        Imagen: https://via.placeholder.com/600x400 
+      },
+      { 
+        Id: 18, 
+        Categoria: “Detalles”,
+        Nombre: “Detalle 5”, 
+        Descripcion: “Descripción del detalle.”, 
+        Precio: 0, 
+        Imagen: https://via.placeholder.com/600x400 
+      },
+      { 
+        Id: 19, 
+        Categoria: “Detalles”,
+        Nombre: “Detalle 6”, 
+        Descripcion: “Descripción del detalle.”, 
+        Precio: 0, 
+        Imagen: https://via.placeholder.com/600x400 
+      },
+
+      // CATEGORÍA: Desayuno sorpresa (6 espacios)
+      { 
+        Id: 20, 
+        Categoria: “Desayuno sorpresa”,
+        Nombre: “Desayuno 1”, 
+        Descripcion: “Descripción del desayuno sorpresa.”, 
+        Precio: 0, 
+        Imagen: https://via.placeholder.com/600x400 
+      },
+      { 
+        Id: 21, 
+        Categoria: “Desayuno sorpresa”,
+        Nombre: “Desayuno 2”, 
+        Descripcion: “Descripción del desayuno sorpresa.”, 
+        Precio: 0, 
+        Imagen: https://via.placeholder.com/600x400 
+      },
+      { 
+        Id: 22, 
+        Categoria: “Desayuno sorpresa”,
+        Nombre: “Desayuno 3”, 
+        Descripcion: “Descripción del desayuno sorpresa.”, 
+        Precio: 0, 
+        Imagen: https://via.placeholder.com/600x400 
+      },
+      { 
+        Id: 23, 
+        Categoria: “Desayuno sorpresa”,
+        Nombre: “Desayuno 4”, 
+        Descripcion: “Descripción del desayuno sorpresa.”, 
+        Precio: 0, 
+        Imagen: https://via.placeholder.com/600x400 
+      },
+      { 
+        Id: 24, 
+        Categoria: “Desayuno sorpresa”,
+        Nombre: “Desayuno 5”, 
+        Descripcion: “Descripción del desayuno sorpresa.”, 
+        Precio: 0, 
+        Imagen: https://via.placeholder.com/600x400 
+      },
+      { 
+        Id: 25, 
+        Categoria: “Desayuno sorpresa”,
+        Nombre: “Desayuno 6”, 
+        Descripcion: “Descripción del desayuno sorpresa.”, 
+        Precio: 0, 
+        Imagen: https://via.placeholder.com/600x400 
+      }
+    ];
+
+    Const contenedor = document.getElementById(“catalogo”);
+
+    Function formatearPrecio(valor) {
+      Return “$” + valor.toLocaleString(“es-CO”);
+    }
+
+    Function mostrarProductos(lista) {
+      Contenedor.innerHTML = “”;
+
+      If (lista.length === 0) {
+        Contenedor.innerHTML = `<p class=”mensaje-vacio”>Próximamente agregaremos productos en esta categoría.</p>`;
+        Return;
+      }
+
+      Lista.forEach(producto => {
+        Const esProductoValido = producto.precio > 0;
+        Let botonWhatsApp = “”;
+        Let precioTexto = “Consultar precio”;
+
+        If (esProductoValido) {
+          precioTexto = formatearPrecio(producto.precio);
+          const mensaje = encodeURIComponent(
+            `Hola Chi Spa Innovation, estoy interesado en: ${producto.nombre} (${formatearPrecio(producto.precio)}).`
+          );
+          Const enlaceWhatsApp = `https://wa.me/${telefonoWhatsApp}?text=${mensaje}`;
+          botonWhatsApp = `<a href=”${enlaceWhatsApp}” target=”_blank” class=”btn-whatsapp”>Pedir por WhatsApp</a>`;
+        } else {
+          Const mensajeConsulta = encodeURIComponent(
+            `Hola Chi Spa Innovation, quisiera información sobre: ${producto.nombre}.`
+          );
+          botonWhatsApp = `<a href=https://wa.me/${telefonoWhatsApp}?text=${mensajeConsulta} target=”_blank” class=”btn-whatsapp” style=”background-color: #4ª9fb5; box-shadow: 0 3px 8px rgba(74, 159, 181, 0.2);”>Consultar información</a>`;
+        }
+
+        Const tarjeta = document.createElement(“div”);
+        Tarjeta.className = “tarjeta”;
+
+        Tarjeta.innerHTML = `
+          <img src=”${producto.imagen}” alt=”${producto.nombre}” referrerpolicy=”no-referrer”>
+          <div class=”info”>
+            <span class=”etiqueta-categoria”>${producto.categoria}</span>
+            <h3>${producto.nombre}</h3>
+            <p>${producto.descripcion}</p>
+            <div class=”precio”>${precioTexto}</div>
+            ${botonWhatsApp}
+          </div>
+        `;
+
+        Contenedor.appendChild(tarjeta);
+      });
+    }
+
+    Function filtrarProductos(categoria, boton) {
+      Const botones = document.querySelectorAll(“.btn-categoria”);
+      Botones.forEach(btn => btn.classList.remove(“activo”));
+      Boton.classList.add(“activo”);
+
+      If (categoria === “Todos”) {
+        mostrarProductos(productos);
+      } else {
+        Const filtrados = productos.filter(p => p.categoria === categoria);
+        mostrarProductos(filtrados);
+      }
+    }
+
+    // Mostrar todos al cargar
+    mostrarProductos(productos);
+  </script>
+
+</body>
 </html>
