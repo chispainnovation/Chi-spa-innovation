@@ -136,7 +136,7 @@
         return;
       }
       const lineas = carrito.map(item =>
-        ${item.cantidad}x ${item.nombre} (${formatoCOP(item.precio * item.cantidad)})
+      • ${item.cantidad} x ${item.nombre} (${formatoCOP(item.precio * item.cantidad)})
       ).join("\n");
       const total = carrito.reduce((acc, item) => acc + item.precio * item.cantidad, 0);
       const mensaje = Hola, quiero hacer el siguiente pedido en Chi Spa Innovation:\n\n${lineas}\n\nTotal: ${formatoCOP(total)};
